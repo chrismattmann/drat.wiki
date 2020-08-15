@@ -7,12 +7,12 @@ __Zhi Fei (Emily) Liu__<br>
 "A GUI for DRAT"
 
 ## Introduction
-Proteus is an extensible addition to the current Apache DRAT project (https://github.com/apache/drat) that adds an optional graphical user interface (GUI) for interacting with and getting information from DRAT. The GUI should only be loosely coupled with Apache DRAT, and should allow usage of the project with or without it.
+Proteus is an extensible addition to the current DRAT project (https://github.com/chrismattmann/drat) that adds an optional graphical user interface (GUI) for interacting with and getting information from DRAT. The GUI should only be loosely coupled with DRAT, and should allow usage of the project with or without it.
 
 Creating the GUI for the current command line interface was motivated out of a desire for improving developer productivity and control when using DRAT. One common issue that we hope to address in this product is to improve the messages visible while DRAT is performing its automated license analyses, so that developers know what DRAT is doing (since it can be on the order of minutes or hours for large codebases). Additionally, creating a GUI wrapper for DRAT can allow less-technical contributors to perform the necessary release audit analysis, helping shorten release cycles.
 
 ## Definitions
-* DRAT or Apache DRAT refers to the Distributed Release Audit Tool, an open-source project allowing distributed checking of software licensing in large code-bases.
+* DRAT or DRAT refers to the Distributed Release Audit Tool, an open-source project allowing distributed checking of software licensing in large code-bases.
 * OODT refers to Apache OODT: a way to integrate and archive your processes, your data, and its metadata. It facilitates the generation, processing, management, distribution and analysis of data management, data archiving, and data analytics systems allowing for the integration of data, computation, visualization and other components.
 * Proteus refers to the current project, a graphic user interface (GUI) module that allows end users to view the status of DRAT operations, as well as control it in lieu of the current command line interface.
 * Level 0 refers to the most important requirements to be implemented with highest priority. Every following level (1, 2, …) should be considered lower priority than the level before it. 
