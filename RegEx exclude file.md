@@ -1,26 +1,13 @@
-Exclude file(s) based on a RegEx keyword in DRAT
----
+# Exclude files
 
-**What**
+`drat crawl` and `drat go` take `--exclude <name>` to skip files and directories
+whose path contains that name (`.git`, `.svn`, `node_modules`, …).
 
-This is an added feature to exclude processing of file(s) in DRAT.
-
----
-
-**Why**
-
-While traversing SVN or GIT or any other repositories, we often find a need to exclude the subversion directories like ".svn" and ".git". The feature can be leverged to such tasks. You may even specify file/directory name which you don't want to process.
-
----
-
-**How to use**
-
-It's easy to use. Just add --exclude parameter and "regular expression" to exclude and rest DRAT will take care. Below are some examples -
+```bash
+$DRAT_HOME/bin/drat crawl --exclude .svn /path/to/repo
+$DRAT_HOME/bin/drat go --exclude .git /path/to/repo
 ```
-$DRAT_HOME/bin/drat crawl --exclude "\\.svn" "path_to_your_repository"
-```
-```
-$DRAT_HOME/bin/drat go --exclude "\\.svn" "path_to_your_repository"
-```
- 
-The above regex will exclude all files which has ".svn" folder in its absolute path.
+
+The script turns the name into a path regex and sets `DRAT_EXCLUDE` for the
+crawler's `RegExExcludeComparator`. You pass the literal name (`.git`), not a
+hand-escaped pattern.

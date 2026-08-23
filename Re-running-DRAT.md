@@ -1,27 +1,46 @@
-If you run DRAT on your source code and want to run it again the easiest way to do so is to:
+# Re-running DRAT
 
-1. Grab the aliases for `fmquery` and `fmdel` from https://issues.apache.org/jira/browse/OODT-306 
-   and add them to your bash or tcsh profile:  
-   
-2. Run 
-   `fmquery "ProductType:RatLog" | fmdel`  
+## Same tree, run again
 
-3. Run 
-   `fmquery "ProductType:RatAggregateLog" | fmdel`  
+`drat go` already resets live crawl state. To do it by hand while the stack is
+up:
 
-You should be good to go to re-run the analysis at that point.
+```bash
+$DRAT_HOME/bin/drat reset
+```
 
-##If you want to analyze an entirely new code base, run
-   `$DRAT_HOME/bin/oodt stop`  
-   `$DRAT_HOME/bin/drat reset`  
-   `$DRAT_HOME/bin/oodt start`
+That removes runtime workflow state, the File Manager catalog, the `drat` Solr
+core data, and `$DRAT_HOME/data/archive` / `data/jobs`. Historical stats in the
+`statistics` core stay. Restart if the script tells you to:
 
-**You shouldn't need to run these**, but the manual version of `drat reset` is:
+```bash
+$DRAT_HOME/bin/oodt stop
+$DRAT_HOME/bin/oodt start
+```
 
-1. Blow away the following dirs:  
-   `rm -rf $DRAT_HOME/data/workflow`  
-   `rm -rf $DRAT_HOME/filemgr/catalog`  
-   `rm -rf $DRAT_HOME/solr/drat/data`
-   
-2. Blow away files in following dirs:  
-   `rm -rf $DRAT_HOME/data/archive/*`  
+To drop stats as well:
+
+```bash
+$DRAT_HOME/bin/drat delstats
+# or
+$DRAT_HOME/bin/drat go --full-wipe $HOME/your-repo
+```
+
+File Manager aliases from [Installation](Installation) can delete leftover
+products:
+
+```bash
+fmquery "ProductType:RatLog" | fmdel
+fmquery "ProductType:RatAggregateLog" | fmdel
+```
+
+## A different tree
+
+```bash
+$DRAT_HOME/bin/oodt stop
+$DRAT_HOME/bin/drat reset
+$DRAT_HOME/bin/oodt start
+$DRAT_HOME/bin/drat go $HOME/other-repo
+```
+
+OODT-306 / `java.ext.dirs` notes are under [Old](Old/Re-running-DRAT).

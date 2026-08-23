@@ -1,7 +1,12 @@
-# Proteus Mid-tier REST API Design
+# Proteus REST API
 
-You can also find the API on [APIary.io](http://docs.proteus.apiary.io/#).
-## Base endpoint:
+Base URL after `$DRAT_HOME/bin/oodt start`: `http://localhost:8080/proteus`
+
+A copy also lives on [Apiary](http://docs.proteus.apiary.io/#). UI:
+[Proteus](Proteus---A-GUI-for-DRAT).
+
+## Base endpoint
+
 `/proteus`
 
 ## Starting DRAT API
@@ -47,7 +52,7 @@ You can also find the API on [APIary.io](http://docs.proteus.apiary.io/#).
 ```
 
 `./service/status/oodt GET`
->Returns OODT status as an object of the form: 
+>Returns whether the Mnemosyne / OODT stack is up, as: 
 ```
 boolean {true or false}
 ```
@@ -59,7 +64,7 @@ String/Enum representing the current state {CRAWL, INDEX, MAP, REDUCE, RESET, ID
 ```
 
 `./service/status/oodt/raw GET`
->Returns the raw JSON data from Oodt’s Health Monitor Service (output example [here](https://cwiki.apache.org/confluence/display/OODT/OODT+REST+Services#OODTRESTServices-TheOODTPCSHealthMonitorservice))
+>Returns the raw JSON from the PCS Health Monitor. See the Mnemosyne wiki [REST Services](https://github.com/chrismattmann/mnemosyne/wiki/OODT-REST-Services).
 
 `./service/repo/breakdown/mime?limit=?`
 >Request parameters:

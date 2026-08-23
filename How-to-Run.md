@@ -1,27 +1,54 @@
-Here are the basic commands to run DRAT. Imagine you had a code repo, `your-repo`, that lives in `$HOME/your-repo`.
+# How to Run
 
-1. Start Apache&trade; OODT:  
-   `$DRAT_HOME/bin/oodt start`
+`$DRAT_HOME` is the unpacked distribution from [Installation](Installation).
+Start the stack, then point DRAT at a local tree.
 
-### Automated method
-1. Go!  
-   `$DRAT_HOME/bin/drat go $HOME/your-repo`  
-   This will crawl the repo, index it into Solr, and analyze it with MapReduce RAT.  
+```bash
+$DRAT_HOME/bin/oodt start
+```
 
-### Manual method
-If you would rather run the individual commands yourself, use the manual method:
+Wait until File Manager (`9000`), Workflow (`9001`), Resource Manager (`9002`),
+and Tomcat (`8080`) are up. A running manager at `http://localhost:9000/`
+answers `Method GET not implemented (try POST)`.
 
-1. Crawl the repository of interest, e.g., `$HOME/your-repo`:  
-   `$DRAT_HOME/bin/drat crawl $HOME/your-repo`
+## Automated
 
-3. Index the crawled repo in Apache&trade; SOLR:  
-   `$DRAT_HOME/bin/drat index $HOME/your-repo`
+```bash
+$DRAT_HOME/bin/drat go $HOME/your-repo
+```
 
-4. Fire off the partitioner and mappers:  
-   `$DRAT_HOME/bin/drat map`
+That crawls the tree, indexes it into Solr, partitions by MIME type, runs RAT
+on each partition, and reduces the logs.
 
-5. Fire off the reducer:  
-   `$DRAT_HOME/bin/drat reduce`
+Options:
 
-### Other information
-Please see `$DRAT_HOME/bin/drat` for the specifics of each command. Once finished, shut down OODT by running `$DRAT_HOME/bin/oodt stop`. For information on how to interact with DRAT, see [this](https://github.com/chrismattmann/drat/wiki/Interacting-with-DRAT) wiki page.
+```bash
+$DRAT_HOME/bin/drat go --exclude .git $HOME/your-repo
+$DRAT_HOME/bin/drat go --full-wipe $HOME/your-repo
+```
+
+`--exclude` skips paths matching that name (see [RegEx exclude file](RegEx-exclude-file)).
+`--full-wipe` also clears the statistics Solr core before the run. `go` always
+resets live crawl state first.
+
+## Manual
+
+```bash
+$DRAT_HOME/bin/drat crawl $HOME/your-repo
+$DRAT_HOME/bin/drat index $HOME/your-repo
+$DRAT_HOME/bin/drat map
+$DRAT_HOME/bin/drat reduce
+```
+
+`map` fires `urn:drat:MimePartitioner`. `reduce` fires `urn:drat:RatAggregator`
+and will ask before running if mapper PGEs are still up.
+
+```
+$DRAT_HOME/bin/drat help
+```
+
+When you are done: `$DRAT_HOME/bin/oodt stop`.
+
+UIs and CSV output: [Interacting with DRAT](Interacting-with-DRAT).
+Another tree: [Re-running DRAT](Re-running-DRAT).
+Many trees: [DRAT Sequential](DRAT-Sequential).

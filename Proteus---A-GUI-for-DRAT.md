@@ -1,37 +1,20 @@
-More info about Proteus here:
+# Proteus
 
-## Current Proteus UI:
-![Proteus](https://cloud.githubusercontent.com/assets/395887/11191659/3e4dcf94-8c51-11e5-95e0-ca195e084a54.png)
+Proteus is the browser UI for DRAT. After `$DRAT_HOME/bin/oodt start`:
 
-## Current VIZ UI:
-Image_1
-![viz_ui_1](https://raw.githubusercontent.com/ahmedifhaam/drat/master/docs/images_for_wiki/viz_1.png)
+- UI: <http://localhost:8080/proteus-new/>
+- REST: <http://localhost:8080/proteus/> — [API](DRAT-Proteus-REST-API)
 
-Image_2
-![viz_ui_2](https://raw.githubusercontent.com/ahmedifhaam/drat/master/docs/images_for_wiki/viz_2.png)
+From the UI you can run `go` / crawl / index / map / reduce against a local
+directory, watch MIME and license breakdowns, and inspect unapproved files.
 
-Image_3
-![viz_ui_3](https://raw.githubusercontent.com/ahmedifhaam/drat/master/docs/images_for_wiki/viz_3.png)
+![Proteus](https://raw.githubusercontent.com/chrismattmann/drat/master/docs/images_for_wiki/viz_1.png)
 
-Image_4
-![viz_ui_4](https://raw.githubusercontent.com/ahmedifhaam/drat/master/docs/images_for_wiki/viz_4.png)
+Logs:
 
-Image_5
-![viz_ui_5](https://raw.githubusercontent.com/ahmedifhaam/drat/master/docs/images_for_wiki/viz_5.png)
-
-
-## Proposed UIs
-Index Page
-![index_page](https://raw.githubusercontent.com/ahmedifhaam/drat/master/docs/images_for_wiki/first_page.jpeg)
-
-```
-This UI is combination of both proteus and Viz where top part of the UI is the initial page of Proteus.
-Next section is the project list which was earlier part of viz UI's Project tab (Image_4 of Viz_UI section).
-Each line of the table would take to the project description section similar to (Image_5 of Viz_UI section).
-Next section is the graph section initially shows the render for currently selected project. Clicking on that
-would take redirect the page to summary page something similar to (Image_1 and Image_2 of Viz_UI section).
+```bash
+tail -f $DRAT_HOME/tomcat/logs/catalina.out | grep DRAT_LOG
 ```
 
-Operations page
-![operations_page](https://raw.githubusercontent.com/ahmedifhaam/drat/master/docs/images_for_wiki/operations_page.jpeg)
-This page is improved from Proteus UI.
+The 2016 student requirements document and proposed mockups are under
+[Old](Old/DRAT-Proteus-Requirements-Page).

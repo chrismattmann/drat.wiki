@@ -1,37 +1,37 @@
-DRAT UIs are accessible at:
+# Interacting with DRAT
 
-* `http://localhost:8080/proteus-new/` - DRAT User Interface
-* `http://localhost:8080/proteus/` - [REST layer for DRAT](https://github.com/apache/drat/wiki/DRAT-Proteus-REST-API)
-* `http://localhost:8080/opsui/` - main cockpit, [Apache OODT OPSUI](https://cwiki.apache.org/confluence/display/OODT/Quick+Start+for+PCS+OPSUI)  
-* `http://localhost:8080/solr/` - [Solr4 Admin UI](https://cwiki.apache.org/confluence/display/solr/Overview+of+the+Solr+Admin+UI)
+With `$DRAT_HOME/bin/oodt start` up:
 
-DRAT publishes its analyzed aggregated RAT logs to:
+| URL | What |
+|---|---|
+| <http://localhost:8080/proteus-new/> | Current Proteus UI |
+| <http://localhost:8080/proteus/> | [REST API](DRAT-Proteus-REST-API) |
+| <http://localhost:8080/opsui/> | Mnemosyne OPSUI |
+| <http://localhost:8080/solr/> | Solr admin (`drat` and `statistics` cores) |
 
-`$DRAT_HOME/data/archive/rataggregate/*.csv`
+Proteus logs:
 
-These look like e.g.
+```bash
+tail -f $DRAT_HOME/tomcat/logs/catalina.out | grep DRAT_LOG
+```
+
+## Aggregate RAT CSV
+
+DRAT writes combined counts to `$DRAT_HOME/data/archive/rataggregate/*.csv`:
 
 ```
-cat *.csv
 Notes,Binaries,Archives,Standards,Apache,Generated,Unknown
 0,2,0,530,497,0,33
 ```
 
-These are the counts of each type of file, categorized by what licenses they are:
+| Category | Meaning |
+|---|---|
+| Notes | Notes file |
+| Binaries | Binary, no license |
+| Archives | tar/zip/etc, no license |
+| Standards | OSI license that is not ALv2 (BSD, MIT, LGPL, …) |
+| Apache | Apache License |
+| Generated | Generated source or binary |
+| Unknown | License not recognized |
 
-| Category  | Description |
-|:----------|:------------|
-| Binaries  | Binary file, no license |
-| Notes     | Notes file |
-| Archives  | A tar/zip/etc archive, no license |
-| Standards | One of the OSI approved licenses that isn't ALv2, so e.g., BSD, MIT, LGPL, etc. |
-| Generated | Generated files (either source or binary) |
-| Apache    | Apache licensed files |
-| Unknown   | Non-discernible license |
-
-## Interacting with Proteus
-
-If you want to inspect the Proteus Logs of what's going on, the following command is useful:
-
-1. Navigate to `$DRAT_HOME`
-2. `tail -f tomcat/logs/catalina.out | grep DRAT_LOG`
+GUI walkthrough: [Proteus](Proteus---A-GUI-for-DRAT).
