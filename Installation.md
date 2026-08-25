@@ -15,6 +15,31 @@ mkdir -p ~/drat/deploy
 tar -C ~/drat/deploy -xzf distribution/target/dms-distribution-*-bin.tar.gz
 ```
 
+## Solr
+
+Solr is bundled. It runs as its own application on port 8983 with its own
+Jetty, started and stopped by `bin/oodt` alongside everything else, and is no
+longer a war inside DRAT's Tomcat.
+
+That change was forced rather than chosen: Solr deprecated the war in 5.x and
+removed it in 6.0, so the 4.2.1 war DRAT used could not be moved forward at
+all. It now ships Solr 10.
+
+Two directories, and the distinction matters if you upgrade later:
+
+| | |
+|---|---|
+| `solr-server/` | the engine -- `bin/solr`, `server/`, its Jetty. Replaceable wholesale |
+| `solr/` | the Solr home -- the `drat` and `statistics` cores, their configuration and their data |
+
+`SOLR_PORT` overrides the default 8983 if something else already has it.
+
+**Indexes do not carry over.** Lucene reads one major version back and this is
+4.x to 10, so an existing `solr/*/data` cannot be opened. DRAT's Solr content
+is derived rather than authoritative -- `drat reset` wipes both cores as a
+matter of course -- so this is a re-run of the audit, not lost data. Delete
+the old `data` directories and let DRAT rebuild them.
+
 ## Environment
 
 ```bash
@@ -23,7 +48,7 @@ export DRAT_HOME=$HOME/drat/deploy
 export FILEMGR_URL=http://localhost:9000
 export WORKFLOW_URL=http://localhost:9001
 export RESMGR_URL=http://localhost:9002
-export SOLR_DRAT_URL=http://localhost:8080/solr/drat
+export SOLR_DRAT_URL=http://localhost:8983/solr/drat
 export WORKFLOW_HOME=$DRAT_HOME/workflow
 export FILEMGR_HOME=$DRAT_HOME/filemgr
 export PGE_ROOT=$DRAT_HOME/pge
