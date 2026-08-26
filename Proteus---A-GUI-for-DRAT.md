@@ -16,8 +16,9 @@ now only serves JSON.
 From the bar you can **Go** (crawl + index + map + reduce), or run **Crawl**,
 **Index**, **Map**, **Reduce**, or **Reset** against a local path. The UI polls
 `/proteus-services` for DRAT status, File Manager progress, and recent
-products, and Solr (`/solr/drat`, `/solr/statistics`) for license and MIME
-charts.
+products. Solr charts talk to `/solr/drat` and `/solr/statistics` on the
+same origin as the UI; Solr itself is the bundled server on
+[8983](Installation).
 
 ## Summary
 

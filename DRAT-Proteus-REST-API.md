@@ -134,4 +134,4 @@ The Vue statistics pane polls this during a run.
 - `map` / `reduce` / `reset` / `fullReset` take no JSON body.
 - `/service/products?topn=` is still sent by the UI; the resource does not read `topn`.
 - `/service/repo/breakdown/license` has no `limit` parameter.
-- Solr queries used by the Vue charts (`/solr/drat/...`, `/solr/statistics/...`) are Solr, not this API.
+- Solr queries used by the Vue charts (`/solr/drat/...`, `/solr/statistics/...`) are Solr, not this API. Solr admin is `http://localhost:8983/solr/`.
