@@ -25,27 +25,27 @@ same origin as the UI; Solr itself is the bundled server on
 Projects table, MIME bubble chart, license and MIME pies. Empty until a run
 has posted stats.
 
-![Proteus summary](https://raw.githubusercontent.com/wiki/chrismattmann/drat/images/proteus-summary.png)
+![Proteus summary](images/proteus-summary.png)
 
 ## Run a tree
 
 **RUN** opens the dialog. `repo` is the absolute path. Action defaults to
 **Go**.
 
-![Proteus run dialog](https://raw.githubusercontent.com/wiki/chrismattmann/drat/images/proteus-run.png)
+![Proteus run dialog](images/proteus-run.png)
 
 While a run is in progress the summary is replaced by the operations pane:
 file list, progress (current DRAT step), crawl/index counts, RAT instance
 counts, license and MIME breakdowns.
 
-![Proteus during a run](https://raw.githubusercontent.com/wiki/chrismattmann/drat/images/proteus-run-progress.png)
+![Proteus during a run](images/proteus-run-progress.png)
 
 ## Audit
 
 The Audit item in the drawer is the license audit summary (horizontal bars
 once Solr has `type:software` stats).
 
-![Proteus audit](https://raw.githubusercontent.com/wiki/chrismattmann/drat/images/proteus-audit.png)
+![Proteus audit](images/proteus-audit.png)
 
 Logs:
 

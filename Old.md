@@ -17,7 +17,7 @@ Current docs start at [Home](Home).
 ## Proteus (student design)
 
 - [DRAT Proteus Requirements Page](Old/DRAT-Proteus-Requirements-Page)
-- [Proteus A GUI for DRAT (2016 mockups)](Old/Proteus---A-GUI-for-DRAT)
+- [Proteus A GUI for DRAT (2016 mockups)](Old/Proteus-GUI-2016-mockups)
 
 ## Talks
 
