@@ -4,8 +4,8 @@ With `$DRAT_HOME/bin/oodt start` up:
 
 | URL | What |
 |---|---|
-| <http://localhost:8080/proteus-new/> | Current Proteus UI |
-| <http://localhost:8080/proteus/> | [REST API](DRAT-Proteus-REST-API) |
+| <http://localhost:8080/proteus/> | Vue Proteus UI |
+| <http://localhost:8080/proteus-services/> | CXF REST API — [docs](DRAT-Proteus-REST-API) |
 | <http://localhost:8080/opsui/> | Mnemosyne OPSUI |
 | <http://localhost:8983/solr/> | Solr admin (`drat` and `statistics` cores) |
 

@@ -1,20 +1,57 @@
 # Proteus
 
-Proteus is the browser UI for DRAT. After `$DRAT_HOME/bin/oodt start`:
+Proteus is the Vue.js UI for DRAT. It lives in
+[`webapps/proteus`](https://github.com/chrismattmann/drat/tree/master/webapps/proteus)
+(formerly `proteus-new`). After `$DRAT_HOME/bin/oodt start`:
 
-- UI: <http://localhost:8080/proteus-new/>
-- REST: <http://localhost:8080/proteus/> — [API](DRAT-Proteus-REST-API)
+| URL | What |
+|---|---|
+| <http://localhost:8080/proteus/> | Vue UI |
+| <http://localhost:8080/proteus-services/> | CXF REST API — [docs](DRAT-Proteus-REST-API) |
 
-From the UI you can run `go` / crawl / index / map / reduce against a local
-directory, watch MIME and license breakdowns, and inspect unapproved files.
+Tomcat’s ROOT page redirects to `/proteus`. The old Wicket UI that used to be
+`webapps/proteus` is gone; that module was renamed to `proteus-services` and
+now only serves JSON.
 
-![Proteus](https://raw.githubusercontent.com/chrismattmann/drat/master/docs/images_for_wiki/viz_1.png)
+From the bar you can **Go** (crawl + index + map + reduce), or run **Crawl**,
+**Index**, **Map**, **Reduce**, or **Reset** against a local path. The UI polls
+`/proteus-services` for DRAT status, File Manager progress, and recent
+products, and Solr (`/solr/drat`, `/solr/statistics`) for license and MIME
+charts.
+
+## Summary
+
+Projects table, MIME bubble chart, license and MIME pies. Empty until a run
+has posted stats.
+
+![Proteus summary](https://raw.githubusercontent.com/wiki/chrismattmann/drat/images/proteus-summary.png)
+
+## Run a tree
+
+**RUN** opens the dialog. `repo` is the absolute path. Action defaults to
+**Go**.
+
+![Proteus run dialog](https://raw.githubusercontent.com/wiki/chrismattmann/drat/images/proteus-run.png)
+
+While a run is in progress the summary is replaced by the operations pane:
+file list, progress (current DRAT step), crawl/index counts, RAT instance
+counts, license and MIME breakdowns.
+
+![Proteus during a run](https://raw.githubusercontent.com/wiki/chrismattmann/drat/images/proteus-run-progress.png)
+
+## Audit
+
+The Audit item in the drawer is the license audit summary (horizontal bars
+once Solr has `type:software` stats).
+
+![Proteus audit](https://raw.githubusercontent.com/wiki/chrismattmann/drat/images/proteus-audit.png)
 
 Logs:
 
 ```bash
 tail -f $DRAT_HOME/tomcat/logs/catalina.out | grep DRAT_LOG
+curl -s http://localhost:8080/proteus-services/drat/log
 ```
 
-The 2016 student requirements document and proposed mockups are under
+The 2016 student requirements document and the old viz mockups are under
 [Old](Old/DRAT-Proteus-Requirements-Page).
